@@ -1,15 +1,22 @@
 name: CD
 
 
+# staging = preprod (images nonprod-<sha>), main = prod (images prod-<sha>).
+# ArgoCD Image Updater déploie la dernière image de chaque préfixe : pas de déploiement sur tag.
 on:
   push:
     branches:
+      - staging
       - main
-    tags:
-      - '*'
   pull_request:
     types: [ opened, reopened, synchronize, labeled ]
   workflow_dispatch: ~
+
+# PR : un nouveau push annule le run en cours. staging et main : les runs s'enchaînent sans
+# s'annuler, pour que la dernière image poussée (celle qu'Image Updater déploie) soit la plus récente.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.head_ref || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 permissions:
   pull-requests: write
