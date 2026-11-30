@@ -25,6 +25,6 @@ jobs:
         REGISTRY_JSON_KEY: ${{ secrets.REGISTRY_PASSWORD }}
         IMAGE_REPOSITORY: ${{ vars.REGISTRY_NAME }}
         TAGS: |
-          type=raw,value=prod-{{sha}},enable=${{ github.ref_type == 'tag' }}
-          type=raw,value=nonprod-{{sha}},enable=${{ github.event_name != 'pull_request' && github.ref_type != 'tag' }}
+          type=raw,value=prod-{{sha}},enable=${{ github.ref == 'refs/heads/main' }}
+          type=raw,value=nonprod-{{sha}},enable=${{ github.event_name != 'pull_request' && github.ref != 'refs/heads/main' }}
           type=sha,enable=${{ github.event_name == 'pull_request' }}
