@@ -24,15 +24,15 @@
 
 .swiper-button-next,
 .swiper-button-prev {
+    --swiper-navigation-color: white;
+    --swiper-navigation-sides-offset: 10px;
     background: rgba($black, .5);
     width: 30px;
     height: 30px;
 
-    &:after {
-        font-size: 14px;
-        font-weight: 900;
-        line-height: 0;
-        color: white;
+    svg {
+        width: 14px;
+        height: 14px;
     }
 }
 
