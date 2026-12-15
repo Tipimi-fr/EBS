@@ -201,6 +201,7 @@ ARG KIN_OPENAPI_VERSION
 ARG X_NET_VERSION
 # Pulled by caddy, pinned for CVE-2026-116587 until a caddy release bumps it
 ARG GO_JOSE_VERSION
+# klauspost/compress is pulled by caddy and pinned through --replace below (Trivy HIGH fixed in 1.20.2) until a caddy release bumps it
 
 RUN go install github.com/caddyserver/xcaddy/cmd/xcaddy@latest
 
@@ -209,7 +210,8 @@ RUN xcaddy build v${CADDY_BUILD_VERSION} \
 	--with github.com/dunglas/vulcain/caddy@v${VULCAIN_VERSION} \
 	--with github.com/getkin/kin-openapi/openapi3@v${KIN_OPENAPI_VERSION} \
 	--with golang.org/x/net/http2@v${X_NET_VERSION} \
-	--with github.com/go-jose/go-jose/v4@v${GO_JOSE_VERSION}
+	--with github.com/go-jose/go-jose/v4@v${GO_JOSE_VERSION} \
+	--replace github.com/klauspost/compress=github.com/klauspost/compress@v1.20.5
 
 # Caddy image
 FROM caddy:${CADDY_VERSION} AS app_caddy
