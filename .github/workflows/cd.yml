@@ -41,8 +41,12 @@ jobs:
     uses: ./.github/workflows/ci.yml
 
   build:
-    # we run the CD only on pull requests from the same repo
-    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    # we run the CD only on pull requests from the same repo, and not on Dependabot pull
+    # requests: they have no access to the registry secrets (the CI job still runs on them)
+    if: >-
+      github.event_name != 'pull_request' ||
+      (github.event.pull_request.head.repo.full_name == github.repository &&
+       github.event.pull_request.user.login != 'dependabot[bot]')
     needs: ci
     name: Build
     uses: ./.github/workflows/build.yml

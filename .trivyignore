@@ -1,12 +1,7 @@
-CVE-2025-30204
-GHSA-c2pc-g5qf-rfrf
-CVE-2024-8176
-CVE-2024-55549
-CVE-2025-24855
-CVE-2025-59530
-CVE-2025-64500
-CVE-2025-44005
-CVE-2026-32280
-CVE-2026-32281
-CVE-2026-32283
-CVE-2026-33810
+# Failles ignorées par le scan Trivy (.github/workflows/image-scan.yml).
+# Une ligne seulement en dernier recours (pas de correctif mineur ou patch applicable),
+# toujours précédée d'un commentaire daté :
+#   # <paquet> <raison> : pas de correctif mineur au AAAA-MM-JJ, à retirer dès <version>
+#   CVE-XXXX-YYYY
+# Au 2026-12-18, les 12 entrées précédentes ne remontaient plus (images php et caddy à 0
+# faille HIGH/CRITICAL corrigeable sans elles) : liste vidée.
