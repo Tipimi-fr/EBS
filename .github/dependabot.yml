@@ -25,6 +25,10 @@ updates:
     cooldown: { default-days: 7, semver-major-days: 30, semver-patch-days: 3 }
     allow:
       - dependency-type: all
+    ignore:
+      # Montées majeures : hors contrat de TMA, faites à la main sur devis.
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
     groups:
       composer-patch:
         applies-to: version-updates
@@ -52,6 +56,10 @@ updates:
     cooldown: { default-days: 7, semver-major-days: 30, semver-patch-days: 3 }
     allow:
       - dependency-type: all
+    ignore:
+      # Montées majeures : hors contrat de TMA, faites à la main sur devis.
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
     groups:
       npm-patch:
         applies-to: version-updates
