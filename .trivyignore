@@ -1,0 +1,7 @@
+# Failles ignorées par le scan Trivy (.github/workflows/image-scan.yml).
+# Une ligne seulement en dernier recours (pas de correctif mineur ou patch applicable),
+# toujours précédée d'un commentaire daté :
+#   # <paquet> <raison> : pas de correctif mineur au AAAA-MM-JJ, à retirer dès <version>
+#   CVE-XXXX-YYYY
+# Au 2026-12-18, les 12 entrées précédentes ne remontaient plus (images php et caddy à 0
+# faille HIGH/CRITICAL corrigeable sans elles) : liste vidée.
