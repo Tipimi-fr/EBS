@@ -1,0 +1,83 @@
+name: Image scan
+
+# Analyse les images de production (php et caddy) avec Trivy, à part du build (build.yml) :
+# une faille publiée dans une image de base ne bloque plus le push de l'image ni la MEP.
+# - pull request : rapport seul (le job reste vert), à lire dans les logs ;
+# - push sur staging ou main, scan hebdomadaire, lancement manuel : le job échoue s'il reste
+#   une faille HIGH/CRITICAL corrigeable qui n'est pas dans .trivyignore.
+on:
+  pull_request:
+    paths:
+      - 'Dockerfile'
+      - 'docker/**'
+      - 'composer.json'
+      - 'composer.lock'
+      - 'package.json'
+      - 'yarn.lock'
+      - '.trivyignore'
+      - '.github/workflows/image-scan.yml'
+  push:
+    branches:
+      - staging
+      - main
+    paths:
+      - 'Dockerfile'
+      - 'docker/**'
+      - 'composer.json'
+      - 'composer.lock'
+      - 'package.json'
+      - 'yarn.lock'
+      - '.trivyignore'
+      - '.github/workflows/image-scan.yml'
+  schedule:
+    # Chaque lundi à 04:00 UTC : de nouvelles failles sont publiées sans que le dépôt change
+    - cron: '0 4 * * 1'
+  workflow_dispatch: ~
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.head_ref || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  scan:
+    name: Trivy scan (${{ matrix.target }})
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [app_php, app_caddy]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+    - uses: actions/checkout@v7
+
+    - name: Set up Docker Buildx
+      uses: docker/setup-buildx-action@v4
+
+    - name: Build the production image
+      uses: docker/build-push-action@v7
+      with:
+        context: .
+        target: ${{ matrix.target }}
+        tags: ebs-${{ matrix.target }}:scan
+        load: true
+        pull: true
+        cache-from: |
+          type=gha,scope=image-scan-${{ github.ref }}-${{ matrix.target }}
+          type=gha,scope=image-scan-refs/heads/staging-${{ matrix.target }}
+        cache-to: |
+          type=gha,scope=image-scan-${{ github.ref }}-${{ matrix.target }},mode=max
+
+    - name: Scan the image with Trivy
+      uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+      with:
+        image-ref: ebs-${{ matrix.target }}:scan
+        format: table
+        exit-code: ${{ github.event_name == 'pull_request' && '0' || '1' }}
+        ignore-unfixed: true
+        vuln-type: os,library
+        severity: CRITICAL,HIGH
+        trivyignores: .trivyignore

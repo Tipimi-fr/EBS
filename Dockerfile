@@ -31,8 +31,8 @@ RUN yarn build
 # Prod image
 FROM php:${PHP_VERSION}-fpm-alpine AS app_php
 
-# needed for security update until base image is updated
-RUN apk upgrade --no-cache libcurl curl openssl openssl-dev libressl libcrypto3 libssl3 nghttp2-libs
+# Alpine security patches (all packages) until the base image is updated
+RUN apk upgrade --no-cache
 
 # Allow to use development versions of Symfony
 ARG STABILITY="stable"
@@ -223,7 +223,7 @@ COPY --from=app_caddy_builder --chmod=500 /usr/bin/caddy /usr/bin/caddy
 COPY --from=app_php /srv/app/public public/
 COPY docker/caddy/Caddyfile /etc/caddy/Caddyfile
 
-# needed for security update until base image is updated
-RUN apk upgrade --no-cache libcurl curl openssl openssl-dev libcrypto3 libssl3 nghttp2-libs
+# Alpine security patches (all packages) until the base image is updated
+RUN apk upgrade --no-cache
 
 WORKDIR /srv/app

@@ -1,5 +1,7 @@
 name: Build
 
+# Build et push des images. Le scan Trivy est fait à part (image-scan.yml) : une faille
+# publiée dans une image de base ne bloque plus le push ni la mise en production.
 on:
   workflow_call:
 
@@ -24,6 +26,7 @@ jobs:
         BUILD_TARGET: ${{ matrix.target }}
         REGISTRY_JSON_KEY: ${{ secrets.REGISTRY_PASSWORD }}
         IMAGE_REPOSITORY: ${{ vars.REGISTRY_NAME }}
+        SECURITY_SCAN: false
         TAGS: |
           type=raw,value=prod-{{sha}},enable=${{ github.ref == 'refs/heads/main' }}
           type=raw,value=nonprod-{{sha}},enable=${{ github.event_name != 'pull_request' && github.ref != 'refs/heads/main' }}
