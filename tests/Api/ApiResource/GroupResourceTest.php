@@ -34,4 +34,16 @@ final class GroupResourceTest extends ApiTestCase
         $responseArray = $response->toArray();
         self::assertEqualsCanonicalizing(['@context', '@id', '@type', 'count'], array_keys($responseArray));
     }
+
+    /**
+     * TIPIMIEB-20 : sans le filtre services_enabled, pas d'avertissement
+     * « Undefined array key ».
+     *
+     * @see GroupsProvider
+     */
+    public function testGroupCollectionWithoutServicesEnabledFilter(): void
+    {
+        self::createClient()->request('GET', '/api/groups');
+        self::assertResponseIsSuccessful();
+    }
 }
