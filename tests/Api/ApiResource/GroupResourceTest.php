@@ -7,12 +7,14 @@ declare(strict_types=1);
 namespace App\Tests\Api\ApiResource;
 
 use ApiPlatform\Symfony\Bundle\Test\ApiTestCase;
+use App\Test\KernelTrait;
 use App\Tests\TestReference;
 use Hautelook\AliceBundle\PhpUnit\RefreshDatabaseTrait;
 
 final class GroupResourceTest extends ApiTestCase
 {
     use RefreshDatabaseTrait;
+    use KernelTrait;
 
     private const COUNT = TestReference::GROUP_COUNT;
 
@@ -43,7 +45,9 @@ final class GroupResourceTest extends ApiTestCase
      */
     public function testGroupCollectionWithoutServicesEnabledFilter(): void
     {
-        self::createClient()->request('GET', '/api/groups');
+        $client = self::createClient();
+        $this->loginAsUser($client);
+        $client->request('GET', '/api/groups');
         self::assertResponseIsSuccessful();
     }
 }
