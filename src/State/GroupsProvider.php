@@ -23,14 +23,16 @@ class GroupsProvider implements ProviderInterface
 
     public function provide(Operation $operation, array $uriVariables = [], array $context = []): object|array|null
     {
+        $servicesEnabled = ($context['filters']['services_enabled'] ?? null) === 'true'; // @phpstan-ignore-line
+
         if (isset($context['filters']['user'])) { // @phpstan-ignore-line
             $user = $this->userRepository->find($context['filters']['user']);
 
             $admin = (bool) ($context['filters']['admin'] ?? true); // @phpstan-ignore-line
 
-            return $this->groupRepository->getGroupsByEnabledServices($context['filters']['services_enabled'] === 'true', $user, $admin); // @phpstan-ignore-line
+            return $this->groupRepository->getGroupsByEnabledServices($servicesEnabled, $user, $admin);
         }
 
-        return $this->groupRepository->getGroupsByEnabledServices($context['filters']['services_enabled'] === 'true'); // @phpstan-ignore-line
+        return $this->groupRepository->getGroupsByEnabledServices($servicesEnabled);
     }
 }
