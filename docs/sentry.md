@@ -31,6 +31,11 @@ Helm values.
 none`), browser breadcrumbs, tracing and session replay are disabled. 4xx HTTP and security
 exceptions (not found, access denied, bad request...) are ignored in the back.
 
+Outside production (only for known non-prod environments such as `nonprod`; never `prod` /
+`production`), database connection errors are dropped by `App\Sentry\BeforeSendCallback`: the
+pre-production environments are shut down at night and on weekends, and commands started before
+the database is back up would otherwise flood Sentry.
+
 ## Trying it locally
 
     SENTRY_DSN=https://key@o0.ingest.de.sentry.io/0 make sf c="sentry:test"

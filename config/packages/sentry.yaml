@@ -9,6 +9,8 @@ sentry:
         # Aucune donnée personnelle : ni IP, ni cookies, ni utilisateur, ni corps des requêtes.
         send_default_pii: false
         max_request_body_size: none
+        # Hors prod, ignore les erreurs de connexion à la base au redémarrage nocturne des préprods.
+        before_send: 'App\Sentry\BeforeSendCallback'
         # Traces de performance : désactivées par défaut (0).
         traces_sample_rate: '%env(float:default:sentry_traces_sample_rate_default:SENTRY_TRACES_SAMPLE_RATE)%'
         # Pas de bruit pour les erreurs 4xx (page introuvable, accès refusé, requête invalide...).
