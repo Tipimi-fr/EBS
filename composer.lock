@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "4960cfaa63fb8be99f59f0de94d71e17",
+    "content-hash": "7bbd83f3b1e54243b12774e051342b1b",
     "packages": [
         {
             "name": "alcohol/iso4217",
@@ -349,16 +349,16 @@
         },
         {
             "name": "aws/aws-sdk-php",
-            "version": "3.414.0",
+            "version": "3.415.6",
             "source": {
                 "type": "git",
                 "url": "https://github.com/aws/aws-sdk-php.git",
-                "reference": "8225741c4173809a89144578e20d1cf9953830fa"
+                "reference": "ab74d191e79ed3cd940025e3d79f16786dfd03be"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/aws/aws-sdk-php/zipball/8225741c4173809a89144578e20d1cf9953830fa",
-                "reference": "8225741c4173809a89144578e20d1cf9953830fa",
+                "url": "https://api.github.com/repos/aws/aws-sdk-php/zipball/ab74d191e79ed3cd940025e3d79f16786dfd03be",
+                "reference": "ab74d191e79ed3cd940025e3d79f16786dfd03be",
                 "shasum": ""
             },
             "require": {
@@ -369,7 +369,7 @@
                 "guzzlehttp/guzzle": "^7.8.2 || ^8.0",
                 "guzzlehttp/promises": "^2.0.3 || ^3.0",
                 "guzzlehttp/psr7": "^2.6.3 || ^3.0",
-                "mtdowling/jmespath.php": "^2.9.1",
+                "mtdowling/jmespath.php": "^2.9.4",
                 "php": ">=8.2",
                 "psr/http-message": "^1.0 || ^2.0",
                 "symfony/filesystem": "^v5.4.45 || ^v6.4.3 || ^v7.1.0 || ^v8.0.0"
@@ -440,9 +440,10 @@
             "support": {
                 "forum": "https://github.com/aws/aws-sdk-php/discussions",
                 "issues": "https://github.com/aws/aws-sdk-php/issues",
-                "source": "https://github.com/aws/aws-sdk-php/tree/3.414.0"
+                "source": "https://github.com/aws/aws-sdk-php/tree/3.415.6"
             },
-            "time": "2026-12-14T19:11:10+00:00"
+            "time": "2026-12-23T19:03:15+00:00",
+            "published-time": "2026-12-23T19:10:53+00:00"
         },
         {
             "name": "brick/math",
@@ -877,83 +878,6 @@
                 "source": "https://github.com/dflydev/dflydev-dot-access-data/tree/v3.0.3"
             },
             "time": "2024-07-08T12:26:09+00:00"
-        },
-        {
-            "name": "doctrine/annotations",
-            "version": "1.14.4",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/doctrine/annotations.git",
-                "reference": "253dca476f70808a5aeed3a47cc2cc88c5cab915"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/doctrine/annotations/zipball/253dca476f70808a5aeed3a47cc2cc88c5cab915",
-                "reference": "253dca476f70808a5aeed3a47cc2cc88c5cab915",
-                "shasum": ""
-            },
-            "require": {
-                "doctrine/lexer": "^1 || ^2",
-                "ext-tokenizer": "*",
-                "php": "^7.1 || ^8.0",
-                "psr/cache": "^1 || ^2 || ^3"
-            },
-            "require-dev": {
-                "doctrine/cache": "^1.11 || ^2.0",
-                "doctrine/coding-standard": "^9 || ^12",
-                "phpstan/phpstan": "~1.4.10 || ^1.10.28",
-                "phpunit/phpunit": "^7.5 || ^8.5 || ^9.5",
-                "symfony/cache": "^4.4 || ^5.4 || ^6.4 || ^7",
-                "vimeo/psalm": "^4.30 || ^5.14"
-            },
-            "suggest": {
-                "php": "PHP 8.0 or higher comes with attributes, a native replacement for annotations"
-            },
-            "type": "library",
-            "autoload": {
-                "psr-4": {
-                    "Doctrine\\Common\\Annotations\\": "lib/Doctrine/Common/Annotations"
-                }
-            },
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "MIT"
-            ],
-            "authors": [
-                {
-                    "name": "Guilherme Blanco",
-                    "email": "guilhermeblanco@gmail.com"
-                },
-                {
-                    "name": "Roman Borschel",
-                    "email": "roman@code-factory.org"
-                },
-                {
-                    "name": "Benjamin Eberlei",
-                    "email": "kontakt@beberlei.de"
-                },
-                {
-                    "name": "Jonathan Wage",
-                    "email": "jonwage@gmail.com"
-                },
-                {
-                    "name": "Johannes Schmitt",
-                    "email": "schmittjoh@gmail.com"
-                }
-            ],
-            "description": "Docblock Annotations Parser",
-            "homepage": "https://www.doctrine-project.org/projects/annotations.html",
-            "keywords": [
-                "annotations",
-                "docblock",
-                "parser"
-            ],
-            "support": {
-                "issues": "https://github.com/doctrine/annotations/issues",
-                "source": "https://github.com/doctrine/annotations/tree/1.14.4"
-            },
-            "abandoned": true,
-            "time": "2024-09-05T10:15:52+00:00"
         },
         {
             "name": "doctrine/cache",
@@ -1949,28 +1873,25 @@
         },
         {
             "name": "doctrine/lexer",
-            "version": "2.1.1",
+            "version": "3.0.3",
             "source": {
                 "type": "git",
                 "url": "https://github.com/doctrine/lexer.git",
-                "reference": "861c870e8b75f7c8f69c146c7f89cc1c0f1b49b6"
+                "reference": "71d305eaa6480d3d3460c7d053d1da7749fa9cca"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/doctrine/lexer/zipball/861c870e8b75f7c8f69c146c7f89cc1c0f1b49b6",
-                "reference": "861c870e8b75f7c8f69c146c7f89cc1c0f1b49b6",
+                "url": "https://api.github.com/repos/doctrine/lexer/zipball/71d305eaa6480d3d3460c7d053d1da7749fa9cca",
+                "reference": "71d305eaa6480d3d3460c7d053d1da7749fa9cca",
                 "shasum": ""
             },
             "require": {
-                "doctrine/deprecations": "^1.0",
-                "php": "^7.1 || ^8.0"
+                "php": "^8.1"
             },
             "require-dev": {
-                "doctrine/coding-standard": "^9 || ^12",
-                "phpstan/phpstan": "^1.3",
-                "phpunit/phpunit": "^7.5 || ^8.5 || ^9.6",
-                "psalm/plugin-phpunit": "^0.18.3",
-                "vimeo/psalm": "^4.11 || ^5.21"
+                "doctrine/coding-standard": "^14",
+                "phpstan/phpstan": "^2",
+                "phpunit/phpunit": "^10.5.58 || ^12.5.4"
             },
             "type": "library",
             "autoload": {
@@ -2007,7 +1928,7 @@
             ],
             "support": {
                 "issues": "https://github.com/doctrine/lexer/issues",
-                "source": "https://github.com/doctrine/lexer/tree/2.1.1"
+                "source": "https://github.com/doctrine/lexer/tree/3.0.3"
             },
             "funding": [
                 {
@@ -2023,7 +1944,8 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2024-02-05T11:35:39+00:00"
+            "time": "2026-10-01T06:59:29+00:00",
+            "published-time": "2026-10-01T07:01:28+00:00"
         },
         {
             "name": "doctrine/migrations",
@@ -2488,26 +2410,26 @@
         },
         {
             "name": "egulias/email-validator",
-            "version": "4.0.4",
+            "version": "4.0.7",
             "source": {
                 "type": "git",
                 "url": "https://github.com/egulias/EmailValidator.git",
-                "reference": "d42c8731f0624ad6bdc8d3e5e9a4524f68801cfa"
+                "reference": "e5e9c9f956ab8539002cc7c5569f119cd7b599b5"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/egulias/EmailValidator/zipball/d42c8731f0624ad6bdc8d3e5e9a4524f68801cfa",
-                "reference": "d42c8731f0624ad6bdc8d3e5e9a4524f68801cfa",
+                "url": "https://api.github.com/repos/egulias/EmailValidator/zipball/e5e9c9f956ab8539002cc7c5569f119cd7b599b5",
+                "reference": "e5e9c9f956ab8539002cc7c5569f119cd7b599b5",
                 "shasum": ""
             },
             "require": {
-                "doctrine/lexer": "^2.0 || ^3.0",
+                "doctrine/lexer": "^3.0.3",
                 "php": ">=8.1",
-                "symfony/polyfill-intl-idn": "^1.26"
+                "symfony/polyfill-intl-idn": "^1.43"
             },
             "require-dev": {
-                "phpunit/phpunit": "^10.2",
-                "vimeo/psalm": "^5.12"
+                "phpunit/phpunit": "^10.5.67",
+                "vimeo/psalm": "^5.26.1"
             },
             "suggest": {
                 "ext-intl": "PHP Internationalization Libraries are required to use the SpoofChecking validation"
@@ -2543,7 +2465,7 @@
             ],
             "support": {
                 "issues": "https://github.com/egulias/EmailValidator/issues",
-                "source": "https://github.com/egulias/EmailValidator/tree/4.0.4"
+                "source": "https://github.com/egulias/EmailValidator/tree/4.0.7"
             },
             "funding": [
                 {
@@ -2551,7 +2473,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2025-03-06T22:45:56+00:00"
+            "time": "2026-12-28T15:37:14+00:00",
+            "published-time": "2026-12-28T15:38:22+00:00"
         },
         {
             "name": "fakerphp/faker",
@@ -2618,16 +2541,16 @@
         },
         {
             "name": "firebase/php-jwt",
-            "version": "v7.3.0",
+            "version": "v7.3.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/googleapis/php-jwt.git",
-                "reference": "80013d089d8de1b69c8cf4b495d44c11738d8ef3"
+                "reference": "3fa0862d301f0a84395ae359332315206ae64bf3"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/googleapis/php-jwt/zipball/80013d089d8de1b69c8cf4b495d44c11738d8ef3",
-                "reference": "80013d089d8de1b69c8cf4b495d44c11738d8ef3",
+                "url": "https://api.github.com/repos/googleapis/php-jwt/zipball/3fa0862d301f0a84395ae359332315206ae64bf3",
+                "reference": "3fa0862d301f0a84395ae359332315206ae64bf3",
                 "shasum": ""
             },
             "require": {
@@ -2686,9 +2609,10 @@
             ],
             "support": {
                 "issues": "https://github.com/googleapis/php-jwt/issues",
-                "source": "https://github.com/googleapis/php-jwt/tree/v7.3.0"
+                "source": "https://github.com/googleapis/php-jwt/tree/v7.3.1"
             },
-            "time": "2026-12-09T00:57:42+00:00"
+            "time": "2026-12-16T02:48:32+00:00",
+            "published-time": "2026-12-16T02:57:56+00:00"
         },
         {
             "name": "friendsofphp/proxy-manager-lts",
@@ -3302,16 +3226,16 @@
         },
         {
             "name": "google/auth",
-            "version": "v1.56.0",
+            "version": "v1.56.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/googleapis/google-auth-library-php.git",
-                "reference": "750eedc8877d66d2bfb26897b93852a21b597d55"
+                "reference": "e69c613de20e26ac22ff5ebd45aedda35076c2e4"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/googleapis/google-auth-library-php/zipball/750eedc8877d66d2bfb26897b93852a21b597d55",
-                "reference": "750eedc8877d66d2bfb26897b93852a21b597d55",
+                "url": "https://api.github.com/repos/googleapis/google-auth-library-php/zipball/e69c613de20e26ac22ff5ebd45aedda35076c2e4",
+                "reference": "e69c613de20e26ac22ff5ebd45aedda35076c2e4",
                 "shasum": ""
             },
             "require": {
@@ -3366,27 +3290,28 @@
             "support": {
                 "docs": "https://cloud.google.com/php/docs/reference/auth/latest",
                 "issues": "https://github.com/googleapis/google-auth-library-php/issues",
-                "source": "https://github.com/googleapis/google-auth-library-php/tree/v1.56.0"
+                "source": "https://github.com/googleapis/google-auth-library-php/tree/v1.56.1"
             },
-            "time": "2026-12-09T00:57:42+00:00"
+            "time": "2026-12-16T02:48:32+00:00",
+            "published-time": "2026-12-16T02:56:35+00:00"
         },
         {
             "name": "google/cloud-core",
-            "version": "v1.75.0",
+            "version": "v1.75.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/googleapis/google-cloud-php-core.git",
-                "reference": "fb39a1ce08d042c3f67431f05e7bc179c3a7810e"
+                "reference": "3e9eda4f0727c921b4aef80e35ac392e94162415"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/googleapis/google-cloud-php-core/zipball/fb39a1ce08d042c3f67431f05e7bc179c3a7810e",
-                "reference": "fb39a1ce08d042c3f67431f05e7bc179c3a7810e",
+                "url": "https://api.github.com/repos/googleapis/google-cloud-php-core/zipball/3e9eda4f0727c921b4aef80e35ac392e94162415",
+                "reference": "3e9eda4f0727c921b4aef80e35ac392e94162415",
                 "shasum": ""
             },
             "require": {
-                "google/auth": "^1.53",
-                "google/gax": "^1.38.0",
+                "google/auth": "^1.56.1",
+                "google/gax": "^1.52.2",
                 "guzzlehttp/guzzle": "^7.8.2||^8.0",
                 "guzzlehttp/promises": "^2.0.3||^3.0",
                 "guzzlehttp/psr7": "^2.6.3||^3.0",
@@ -3433,22 +3358,23 @@
             ],
             "description": "Google Cloud PHP shared dependency, providing functionality useful to all components.",
             "support": {
-                "source": "https://github.com/googleapis/google-cloud-php-core/tree/v1.75.0"
+                "source": "https://github.com/googleapis/google-cloud-php-core/tree/v1.75.1"
             },
-            "time": "2026-12-09T00:57:42+00:00"
+            "time": "2026-12-16T02:48:32+00:00",
+            "published-time": "2026-12-16T02:57:09+00:00"
         },
         {
             "name": "google/cloud-storage",
-            "version": "v2.8.0",
+            "version": "v2.8.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/googleapis/google-cloud-php-storage.git",
-                "reference": "e1c98bfd5f4af3bee8e3d7d20b7bdd1f55b25c27"
+                "reference": "47930f711a77736884064e99ae2bd4d223bb5e06"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/googleapis/google-cloud-php-storage/zipball/e1c98bfd5f4af3bee8e3d7d20b7bdd1f55b25c27",
-                "reference": "e1c98bfd5f4af3bee8e3d7d20b7bdd1f55b25c27",
+                "url": "https://api.github.com/repos/googleapis/google-cloud-php-storage/zipball/47930f711a77736884064e99ae2bd4d223bb5e06",
+                "reference": "47930f711a77736884064e99ae2bd4d223bb5e06",
                 "shasum": ""
             },
             "require": {
@@ -3491,9 +3417,10 @@
             ],
             "description": "Cloud Storage Client for PHP",
             "support": {
-                "source": "https://github.com/googleapis/google-cloud-php-storage/tree/v2.8.0"
+                "source": "https://github.com/googleapis/google-cloud-php-storage/tree/v2.8.1"
             },
-            "time": "2026-12-09T00:57:42+00:00"
+            "time": "2026-12-16T02:48:32+00:00",
+            "published-time": "2026-12-16T02:58:19+00:00"
         },
         {
             "name": "google/common-protos",
@@ -3556,20 +3483,20 @@
         },
         {
             "name": "google/gax",
-            "version": "v1.52.1",
+            "version": "v1.52.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/googleapis/gax-php.git",
-                "reference": "b8aae856a21c0cac00329a4efe1db42127733dce"
+                "reference": "6a8e49afb97977ad76cfd9e0fe5ec2fb283459d7"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/googleapis/gax-php/zipball/b8aae856a21c0cac00329a4efe1db42127733dce",
-                "reference": "b8aae856a21c0cac00329a4efe1db42127733dce",
+                "url": "https://api.github.com/repos/googleapis/gax-php/zipball/6a8e49afb97977ad76cfd9e0fe5ec2fb283459d7",
+                "reference": "6a8e49afb97977ad76cfd9e0fe5ec2fb283459d7",
                 "shasum": ""
             },
             "require": {
-                "google/auth": "^1.53",
+                "google/auth": "^1.56.1",
                 "google/common-protos": "^4.9",
                 "google/grpc-gcp": "^0.5",
                 "google/longrunning": "~0.4",
@@ -3613,9 +3540,10 @@
             ],
             "support": {
                 "issues": "https://github.com/googleapis/gax-php/issues",
-                "source": "https://github.com/googleapis/gax-php/tree/v1.52.1"
+                "source": "https://github.com/googleapis/gax-php/tree/v1.52.2"
             },
-            "time": "2026-12-03T00:17:29+00:00"
+            "time": "2026-12-16T02:48:32+00:00",
+            "published-time": "2026-12-16T02:57:50+00:00"
         },
         {
             "name": "google/grpc-gcp",
@@ -3708,16 +3636,16 @@
         },
         {
             "name": "google/protobuf",
-            "version": "v5.37.0",
+            "version": "v5.37.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/protocolbuffers/protobuf-php.git",
-                "reference": "c90b1e95d97591073661bdd7f0562fdc255a7ceb"
+                "reference": "6f62922d4227b0f6628e803c6c92fa852a46f0d9"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/protocolbuffers/protobuf-php/zipball/c90b1e95d97591073661bdd7f0562fdc255a7ceb",
-                "reference": "c90b1e95d97591073661bdd7f0562fdc255a7ceb",
+                "url": "https://api.github.com/repos/protocolbuffers/protobuf-php/zipball/6f62922d4227b0f6628e803c6c92fa852a46f0d9",
+                "reference": "6f62922d4227b0f6628e803c6c92fa852a46f0d9",
                 "shasum": ""
             },
             "require": {
@@ -3746,23 +3674,23 @@
                 "proto"
             ],
             "support": {
-                "source": "https://github.com/protocolbuffers/protobuf-php/tree/v5.37.0"
+                "source": "https://github.com/protocolbuffers/protobuf-php/tree/v5.37.1"
             },
-            "time": "2026-12-09T15:19:27+00:00",
-            "published-time": "2026-12-09T15:19:35+00:00"
+            "time": "2026-12-18T18:07:40+00:00",
+            "published-time": "2026-12-18T18:07:48+00:00"
         },
         {
             "name": "grpc/grpc",
-            "version": "1.86.0",
+            "version": "1.86.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/grpc/grpc-php.git",
-                "reference": "9a57c4cf4f9f4a810747b6683c930809cd28ab0a"
+                "reference": "a567ef7076dd10cbb88854df6ad82ad36806459d"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/grpc/grpc-php/zipball/9a57c4cf4f9f4a810747b6683c930809cd28ab0a",
-                "reference": "9a57c4cf4f9f4a810747b6683c930809cd28ab0a",
+                "url": "https://api.github.com/repos/grpc/grpc-php/zipball/a567ef7076dd10cbb88854df6ad82ad36806459d",
+                "reference": "a567ef7076dd10cbb88854df6ad82ad36806459d",
                 "shasum": ""
             },
             "require": {
@@ -3791,9 +3719,10 @@
                 "rpc"
             ],
             "support": {
-                "source": "https://github.com/grpc/grpc-php/tree/v1.86.0"
+                "source": "https://github.com/grpc/grpc-php/tree/v1.86.1"
             },
-            "time": "2026-11-30T14:01:08+00:00"
+            "time": "2026-12-16T03:36:57+00:00",
+            "published-time": "2026-12-16T03:37:02+00:00"
         },
         {
             "name": "guzzlehttp/guzzle",
@@ -4566,16 +4495,16 @@
         },
         {
             "name": "league/commonmark",
-            "version": "2.11.1",
+            "version": "2.11.5",
             "source": {
                 "type": "git",
                 "url": "https://github.com/thephpleague/commonmark.git",
-                "reference": "8e4f42619bc20a38add5d6b901420d5fea19b98d"
+                "reference": "e2a3df68b1ab87afda1929016432f63f9c429809"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/thephpleague/commonmark/zipball/8e4f42619bc20a38add5d6b901420d5fea19b98d",
-                "reference": "8e4f42619bc20a38add5d6b901420d5fea19b98d",
+                "url": "https://api.github.com/repos/thephpleague/commonmark/zipball/e2a3df68b1ab87afda1929016432f63f9c429809",
+                "reference": "e2a3df68b1ab87afda1929016432f63f9c429809",
                 "shasum": ""
             },
             "require": {
@@ -4665,7 +4594,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-12-22T01:44:06+00:00"
+            "time": "2026-12-25T14:33:09+00:00",
+            "published-time": "2026-12-25T14:39:09+00:00"
         },
         {
             "name": "league/config",
@@ -8769,16 +8699,16 @@
         },
         {
             "name": "sentry/sentry-symfony",
-            "version": "5.17.2",
+            "version": "5.18.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/getsentry/sentry-symfony.git",
-                "reference": "ed4cd1815d81ce1c2b1c52fb814e9c3fe3fe4cfc"
+                "reference": "085be47f4622a4abd44373fa710db88513adc7f9"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/getsentry/sentry-symfony/zipball/ed4cd1815d81ce1c2b1c52fb814e9c3fe3fe4cfc",
-                "reference": "ed4cd1815d81ce1c2b1c52fb814e9c3fe3fe4cfc",
+                "url": "https://api.github.com/repos/getsentry/sentry-symfony/zipball/085be47f4622a4abd44373fa710db88513adc7f9",
+                "reference": "085be47f4622a4abd44373fa710db88513adc7f9",
                 "shasum": ""
             },
             "require": {
@@ -8799,6 +8729,7 @@
             "require-dev": {
                 "doctrine/dbal": "^2.13||^3.3||^4.0",
                 "doctrine/doctrine-bundle": "^2.6||^3.0",
+                "dragonmantank/cron-expression": "^3.1",
                 "friendsofphp/php-cs-fixer": "^2.19||^3.40",
                 "masterminds/html5": "^2.8",
                 "phpstan/extension-installer": "^1.0",
@@ -8815,6 +8746,7 @@
                 "symfony/monolog-bundle": "^3.4||^4.0",
                 "symfony/phpunit-bridge": "^5.2.6||^6.0||^7.0||^8.0",
                 "symfony/process": "^4.4.20||^5.0.11||^6.0||^7.0||^8.0",
+                "symfony/scheduler": "^6.4||^7.0||^8.0",
                 "symfony/security-core": "^4.4.20||^5.0.11||^6.0||^7.0||^8.0",
                 "symfony/security-http": "^4.4.20||^5.0.11||^6.0||^7.0||^8.0",
                 "symfony/twig-bundle": "^4.4.20||^5.0.11||^6.0||^7.0||^8.0",
@@ -8855,7 +8787,7 @@
             ],
             "support": {
                 "issues": "https://github.com/getsentry/sentry-symfony/issues",
-                "source": "https://github.com/getsentry/sentry-symfony/tree/5.17.2"
+                "source": "https://github.com/getsentry/sentry-symfony/tree/5.18.0"
             },
             "funding": [
                 {
@@ -8867,7 +8799,8 @@
                     "type": "custom"
                 }
             ],
-            "time": "2026-12-10T13:54:48+00:00"
+            "time": "2026-12-17T15:56:23+00:00",
+            "published-time": "2026-12-17T16:20:31+00:00"
         },
         {
             "name": "snc/redis-bundle",
@@ -11939,16 +11872,16 @@
         },
         {
             "name": "symfony/monolog-bundle",
-            "version": "v3.11.2",
+            "version": "v3.11.3",
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/monolog-bundle.git",
-                "reference": "d87468010570b2ec766152184918ee8d267c7411"
+                "reference": "851b3b22b4b0dd7392dd0353133f32e9072d4ccf"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/monolog-bundle/zipball/d87468010570b2ec766152184918ee8d267c7411",
-                "reference": "d87468010570b2ec766152184918ee8d267c7411",
+                "url": "https://api.github.com/repos/symfony/monolog-bundle/zipball/851b3b22b4b0dd7392dd0353133f32e9072d4ccf",
+                "reference": "851b3b22b4b0dd7392dd0353133f32e9072d4ccf",
                 "shasum": ""
             },
             "require": {
@@ -11995,7 +11928,7 @@
             ],
             "support": {
                 "issues": "https://github.com/symfony/monolog-bundle/issues",
-                "source": "https://github.com/symfony/monolog-bundle/tree/v3.11.2"
+                "source": "https://github.com/symfony/monolog-bundle/tree/v3.11.3"
             },
             "funding": [
                 {
@@ -12015,7 +11948,8 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-04-02T18:23:01+00:00"
+            "time": "2026-12-18T13:04:38+00:00",
+            "published-time": "2026-12-18T13:07:19+00:00"
         },
         {
             "name": "symfony/notifier",
@@ -15057,16 +14991,16 @@
         },
         {
             "name": "symfony/ux-twig-component",
-            "version": "v2.36.4",
+            "version": "v2.36.5",
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/ux-twig-component.git",
-                "reference": "484e49b1a948a2efacfd3e7035ffce9c9b1228dc"
+                "reference": "7442c80a9413ccfc922b2428645c3a8ec0a18bee"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/ux-twig-component/zipball/484e49b1a948a2efacfd3e7035ffce9c9b1228dc",
-                "reference": "484e49b1a948a2efacfd3e7035ffce9c9b1228dc",
+                "url": "https://api.github.com/repos/symfony/ux-twig-component/zipball/7442c80a9413ccfc922b2428645c3a8ec0a18bee",
+                "reference": "7442c80a9413ccfc922b2428645c3a8ec0a18bee",
                 "shasum": ""
             },
             "require": {
@@ -15122,7 +15056,7 @@
                 "twig"
             ],
             "support": {
-                "source": "https://github.com/symfony/ux-twig-component/tree/v2.36.4"
+                "source": "https://github.com/symfony/ux-twig-component/tree/v2.36.5"
             },
             "funding": [
                 {
@@ -15142,7 +15076,8 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-11-27T16:02:36+00:00"
+            "time": "2026-12-15T14:31:19+00:00",
+            "published-time": "2026-12-16T10:20:42+00:00"
         },
         {
             "name": "symfony/validator",
@@ -15965,16 +15900,16 @@
         },
         {
             "name": "twig/extra-bundle",
-            "version": "v3.31.0",
+            "version": "v3.32.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/twigphp/twig-extra-bundle.git",
-                "reference": "c97881570a39593c7aa78bdd6b5e9838fb081fbf"
+                "reference": "6e062c19896ef8f4976e0bce5e3fc052ca7d7590"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/twigphp/twig-extra-bundle/zipball/c97881570a39593c7aa78bdd6b5e9838fb081fbf",
-                "reference": "c97881570a39593c7aa78bdd6b5e9838fb081fbf",
+                "url": "https://api.github.com/repos/twigphp/twig-extra-bundle/zipball/6e062c19896ef8f4976e0bce5e3fc052ca7d7590",
+                "reference": "6e062c19896ef8f4976e0bce5e3fc052ca7d7590",
                 "shasum": ""
             },
             "require": {
@@ -15987,6 +15922,7 @@
                 "league/commonmark": "^2.7",
                 "symfony/phpunit-bridge": "^7.4|^8.0",
                 "twig/cache-extra": "^3.0",
+                "twig/clock-extra": "^3.0",
                 "twig/cssinliner-extra": "^3.0",
                 "twig/html-extra": "^3.0",
                 "twig/inky-extra": "^3.0",
@@ -16023,7 +15959,7 @@
                 "twig"
             ],
             "support": {
-                "source": "https://github.com/twigphp/twig-extra-bundle/tree/v3.31.0"
+                "source": "https://github.com/twigphp/twig-extra-bundle/tree/v3.32.0"
             },
             "funding": [
                 {
@@ -16035,7 +15971,8 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-11-23T11:36:10+00:00"
+            "time": "2026-12-18T00:12:37+00:00",
+            "published-time": "2026-12-19T18:44:08+00:00"
         },
         {
             "name": "twig/html-extra",
@@ -16890,16 +16827,16 @@
         },
         {
             "name": "composer/semver",
-            "version": "3.6.1",
+            "version": "3.6.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/composer/semver.git",
-                "reference": "043e838aba4411bd027634927a363aede5cf6c0e"
+                "reference": "b3f93f75858c53e9f064d1eacc6a8a00949ea643"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/composer/semver/zipball/043e838aba4411bd027634927a363aede5cf6c0e",
-                "reference": "043e838aba4411bd027634927a363aede5cf6c0e",
+                "url": "https://api.github.com/repos/composer/semver/zipball/b3f93f75858c53e9f064d1eacc6a8a00949ea643",
+                "reference": "b3f93f75858c53e9f064d1eacc6a8a00949ea643",
                 "shasum": ""
             },
             "require": {
@@ -16951,7 +16888,7 @@
             "support": {
                 "irc": "ircs://irc.libera.chat:6697/composer",
                 "issues": "https://github.com/composer/semver/issues",
-                "source": "https://github.com/composer/semver/tree/3.6.1"
+                "source": "https://github.com/composer/semver/tree/3.6.2"
             },
             "funding": [
                 {
@@ -16963,20 +16900,21 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-12-14T15:35:00+00:00"
+            "time": "2026-12-15T21:34:37+00:00",
+            "published-time": "2026-12-15T21:35:17+00:00"
         },
         {
             "name": "composer/xdebug-handler",
-            "version": "3.1.0",
+            "version": "3.1.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/composer/xdebug-handler.git",
-                "reference": "9ade436e94b5a869a88b8306d993c25538d3b478"
+                "reference": "8a9661d2e7868e86a1f1233bbfee5808ca69505a"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/composer/xdebug-handler/zipball/9ade436e94b5a869a88b8306d993c25538d3b478",
-                "reference": "9ade436e94b5a869a88b8306d993c25538d3b478",
+                "url": "https://api.github.com/repos/composer/xdebug-handler/zipball/8a9661d2e7868e86a1f1233bbfee5808ca69505a",
+                "reference": "8a9661d2e7868e86a1f1233bbfee5808ca69505a",
                 "shasum": ""
             },
             "require": {
@@ -17013,7 +16951,7 @@
             "support": {
                 "irc": "ircs://irc.libera.chat:6697/composer",
                 "issues": "https://github.com/composer/xdebug-handler/issues",
-                "source": "https://github.com/composer/xdebug-handler/tree/3.1.0"
+                "source": "https://github.com/composer/xdebug-handler/tree/3.1.1"
             },
             "funding": [
                 {
@@ -17025,7 +16963,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-11-25T19:20:28+00:00"
+            "time": "2026-12-15T11:02:00+00:00",
+            "published-time": "2026-12-15T11:27:50+00:00"
         },
         {
             "name": "ekino/phpstan-banned-code",
