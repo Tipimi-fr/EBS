@@ -15,6 +15,13 @@
 # They keep collecting the minor (and, where they did, major) updates for review.
 # `allow: dependency-type: all` on composer and npm also updates indirect
 # dependencies in the lockfile (e.g. Symfony components pulled in by a bundle).
+# On npm, majors are excluded through `allow.update-types`, never through
+# `ignore: "*"`: Dependabot matches `ignore` on the name only when it fetches local
+# path dependencies, so "*" also drops `file:vendor/symfony/ux-autocomplete/assets`
+# and every yarn.lock update then fails.
+# `ignore` only filters the dependency being updated, not what the resolver pulls
+# along with it: a patch update could still bring Symfony 7 components or Guzzle 8.
+# On composer, the `conflict` section of composer.json blocks these majors.
 version: 2
 updates:
   - package-ecosystem: composer
@@ -55,11 +62,23 @@ updates:
     commit-message: { prefix: "chore(deps)" }
     cooldown: { default-days: 7, semver-major-days: 30, semver-patch-days: 3 }
     allow:
-      - dependency-type: all
-    ignore:
       # Montées majeures : hors contrat de TMA, faites à la main sur devis.
-      - dependency-name: "*"
-        update-types: ["version-update:semver-major"]
+      - dependency-type: all
+        update-types: ["version-update:semver-minor", "version-update:semver-patch"]
+    # By name and with `update-types` only, so security updates are still proposed.
+    ignore:
+      # webpack >= 5.112 breaks the build with stimulus-bridge 3 (pinned to 5.111.1)
+      - dependency-name: webpack
+        update-types: ["version-update:semver-minor"]
+      # pinned in package.json, updated by hand
+      - dependency-name: eslint
+        update-types: ["version-update:semver-minor", "version-update:semver-patch"]
+      # cacheable 2.6 (eslint cache) pulls new majors of hookified and hashery
+      - dependency-name: cacheable
+        update-types: ["version-update:semver-minor"]
+      # regexpu-core >= 6.5.5 (Babel) pulls regjsparser 1.x (0.14 here)
+      - dependency-name: regexpu-core
+        update-types: ["version-update:semver-minor", "version-update:semver-patch"]
     groups:
       npm-patch:
         applies-to: version-updates
