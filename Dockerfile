@@ -32,7 +32,10 @@ RUN yarn build
 FROM php:${PHP_VERSION}-fpm-alpine AS app_php
 
 # Alpine security patches (all packages) until the base image is updated
-RUN apk upgrade --no-cache
+# APK_UPGRADE_DATE (set to the day by the workflows) invalidates the build cache once a day:
+# otherwise the cached layer keeps the Alpine packages of the first build.
+ARG APK_UPGRADE_DATE=""
+RUN echo "apk upgrade ${APK_UPGRADE_DATE}" && apk upgrade --no-cache
 
 # Allow to use development versions of Symfony
 ARG STABILITY="stable"
@@ -226,6 +229,9 @@ COPY --from=app_php /srv/app/public public/
 COPY docker/caddy/Caddyfile /etc/caddy/Caddyfile
 
 # Alpine security patches (all packages) until the base image is updated
-RUN apk upgrade --no-cache
+# APK_UPGRADE_DATE (set to the day by the workflows) invalidates the build cache once a day:
+# otherwise the cached layer keeps the Alpine packages of the first build.
+ARG APK_UPGRADE_DATE=""
+RUN echo "apk upgrade ${APK_UPGRADE_DATE}" && apk upgrade --no-cache
 
 WORKDIR /srv/app
