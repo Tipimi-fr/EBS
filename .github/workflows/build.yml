@@ -18,12 +18,19 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
+    # Invalide une fois par jour le cache de la couche `apk upgrade` (cf. Dockerfile)
+    - name: Date of the Alpine upgrade
+      id: apk
+      run: echo "date=$(date -u +%F)" >> "$GITHUB_OUTPUT"
+
     - name: Build/Push
       uses: coopTilleuls/action-docker-build-push@v13
       with:
         IMAGE_NAME: ${{ vars[matrix.image_var] }}
         BUILD_CONTEXT: .
         BUILD_TARGET: ${{ matrix.target }}
+        BUILD_ARGS: |
+          APK_UPGRADE_DATE=${{ steps.apk.outputs.date }}
         REGISTRY_JSON_KEY: ${{ secrets.REGISTRY_PASSWORD }}
         IMAGE_REPOSITORY: ${{ vars.REGISTRY_NAME }}
         SECURITY_SCAN: false
